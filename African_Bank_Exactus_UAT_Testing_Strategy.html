@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>African Bank: Exactus Payment System - UAT Testing Strategy</title>
+    <style>
+        body {
+            font-family: Calibri, Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            margin: 40px 60px;
+            color: #333;
+        }
+        h1 {
+            font-size: 22pt;
+            color: #1a3c6e;
+            text-align: center;
+            margin-top: 60px;
+            margin-bottom: 5px;
+        }
+        h2 {
+            font-size: 16pt;
+            color: #1a3c6e;
+            border-bottom: 2px solid #1a3c6e;
+            padding-bottom: 4px;
+            margin-top: 40px;
+            page-break-before: auto;
+        }
+        h3 {
+            font-size: 13pt;
+            color: #2c5f9e;
+            margin-top: 25px;
+        }
+        h4 {
+            font-size: 11pt;
+            color: #2c5f9e;
+            margin-top: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0 20px 0;
+            font-size: 10pt;
+        }
+        th {
+            background-color: #1a3c6e;
+            color: white;
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            border: 1px solid #ccc;
+            padding: 6px 10px;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background-color: #f5f7fa;
+        }
+        .cover-page {
+            text-align: center;
+            margin-top: 150px;
+            page-break-after: always;
+        }
+        .cover-page h1 {
+            font-size: 28pt;
+            margin-bottom: 10px;
+        }
+        .cover-page h2 {
+            font-size: 18pt;
+            border: none;
+            color: #555;
+        }
+        .cover-page .meta {
+            margin-top: 80px;
+            font-size: 11pt;
+            color: #555;
+        }
+        .cover-page .meta p {
+            margin: 5px 0;
+        }
+        .toc {
+            page-break-after: always;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #1a3c6e;
+        }
+        .toc li {
+            margin: 8px 0;
+            font-size: 11pt;
+        }
+        .process-flow {
+            background: #f0f4f8;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            font-family: Consolas, monospace;
+            font-size: 10pt;
+            white-space: pre-wrap;
+        }
+        .highlight-box {
+            background: #fff8e1;
+            border-left: 4px solid #f9a825;
+            padding: 12px 16px;
+            margin: 15px 0;
+        }
+        .info-box {
+            background: #e8f4fd;
+            border-left: 4px solid #1a3c6e;
+            padding: 12px 16px;
+            margin: 15px 0;
+        }
+        ul, ol {
+            margin: 8px 0;
+        }
+        li {
+            margin: 4px 0;
+        }
+        .sign-off-box {
+            border: 2px solid #333;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .page-break {
+            page-break-before: always;
+        }
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover-page">
+    <img src="" alt="African Bank Logo" style="width:200px; margin-bottom:40px;">
+    <h1>African Bank</h1>
+    <h1 style="margin-top:0; font-size:24pt;">Exactus Payment System</h1>
+    <h2>User Acceptance Testing (UAT) Strategy</h2>
+    <div class="meta">
+        <p><strong>Document Reference:</strong> AB-EXACTUS-UAT-STRAT-001</p>
+        <p><strong>Version:</strong> 1.0</p>
+        <p><strong>Author:</strong> [Test Manager Name]</p>
+        <p><strong>Department:</strong> Payment Solutions &ndash; Quality Assurance</p>
+        <p><strong>Date:</strong> August 2026</p>
+        <p><strong>Classification:</strong> Internal &ndash; Confidential</p>
+    </div>
+</div>
+
+<!-- DOCUMENT CONTROL -->
+<h2>Document Control</h2>
+
+<table>
+    <tr><th>Version</th><th>Date</th><th>Author</th><th>Description</th></tr>
+    <tr><td>0.1</td><td>August 2026</td><td>[Test Manager]</td><td>Initial Draft</td></tr>
+    <tr><td>1.0</td><td>August 2026</td><td>[Test Manager]</td><td>Approved for presentation</td></tr>
+</table>
+
+<h3>Approval &amp; Sign-Off</h3>
+<table>
+    <tr><th>Role</th><th>Name</th><th>Signature</th><th>Date</th></tr>
+    <tr><td>Test Manager</td><td></td><td></td><td></td></tr>
+    <tr><td>Head of Payments</td><td></td><td></td><td></td></tr>
+    <tr><td>Product Owner</td><td></td><td></td><td></td></tr>
+    <tr><td>IT Delivery Manager</td><td></td><td></td><td></td></tr>
+    <tr><td>Compliance / Risk</td><td></td><td></td><td></td></tr>
+</table>
+
+<!-- TABLE OF CONTENTS -->
+<div class="toc page-break">
+<h2>Table of Contents</h2>
+<ol>
+    <li><a href="#sec1">Executive Summary</a></li>
+    <li><a href="#sec2">Purpose &amp; Objectives</a></li>
+    <li><a href="#sec3">Scope</a></li>
+    <li><a href="#sec4">UAT Governance &amp; Principles</a></li>
+    <li><a href="#sec5">Resource Model &amp; Capacity Planning</a></li>
+    <li><a href="#sec6">Risk-Based Testing Approach</a></li>
+    <li><a href="#sec7">UAT Process Framework</a></li>
+    <li><a href="#sec8">Test Entry &amp; Exit Criteria</a></li>
+    <li><a href="#sec9">Test Environments &amp; Data Management</a></li>
+    <li><a href="#sec10">Defect Management</a></li>
+    <li><a href="#sec11">BAU Change Testing Approach</a></li>
+    <li><a href="#sec12">Project Testing Approach</a></li>
+    <li><a href="#sec13">Communication &amp; Reporting</a></li>
+    <li><a href="#sec14">Tools &amp; Artefacts</a></li>
+    <li><a href="#sec15">Continuous Improvement</a></li>
+    <li><a href="#sec16">Risks, Constraints &amp; Mitigations</a></li>
+    <li><a href="#sec17">Appendices</a></li>
+</ol>
+</div>
+
+<!-- SECTION 1 -->
+<h2 id="sec1">1. Executive Summary</h2>
+
+<p>This document defines the User Acceptance Testing (UAT) strategy for African Bank's <strong>Exactus</strong> payment processing system. It establishes a sustainable, risk-driven testing framework that enables a lean team to deliver quality assurance across both <strong>project deliveries</strong> and <strong>Business-As-Usual (BAU) changes</strong> within the payments domain.</p>
+
+<p>Given the current resource reality of <strong>one (1) dedicated tester</strong>, this strategy is designed around the principles of:</p>
+
+<ul>
+    <li><strong>Risk-based prioritisation</strong> &ndash; testing what matters most, first</li>
+    <li><strong>Efficiency through structure</strong> &ndash; repeatable processes that minimise waste</li>
+    <li><strong>Business partnership</strong> &ndash; leveraging business SMEs as active UAT participants</li>
+    <li><strong>Smart automation of administration</strong> &ndash; reducing overhead on test management activities</li>
+    <li><strong>Regulatory compliance</strong> &ndash; ensuring adherence to South African banking regulations (POPIA, PCI-DSS, SARB directives)</li>
+</ul>
+
+<div class="info-box">
+    <strong>System Context:</strong> The Exactus system is a mission-critical payment platform supporting debit orders, credit payouts (EFT &amp; RTC), NAEDO processing, SWIFT transactions, and batch file management with BankservAfrica. Failures in this system carry direct financial, regulatory, and reputational risk to African Bank.
+</div>
+
+<!-- SECTION 2 -->
+<h2 id="sec2">2. Purpose &amp; Objectives</h2>
+
+<h3>2.1 Purpose</h3>
+<p>To provide a single, approved reference document that governs how UAT is planned, executed, and reported for all changes to the Exactus payment system &ndash; whether driven by projects or BAU operational requirements.</p>
+
+<h3>2.2 Objectives</h3>
+<table>
+    <tr><th>#</th><th>Objective</th><th>Success Measure</th></tr>
+    <tr><td>1</td><td>Ensure all Exactus changes are validated against business requirements before production deployment</td><td>Zero unvalidated releases to production</td></tr>
+    <tr><td>2</td><td>Minimise escaped defects into production</td><td>&lt; 2 critical/high severity escaped defects per quarter</td></tr>
+    <tr><td>3</td><td>Provide clear UAT sign-off governance</td><td>100% of releases have documented business sign-off</td></tr>
+    <tr><td>4</td><td>Optimise single-tester capacity through risk-based prioritisation</td><td>All P1 and P2 test scenarios executed per release</td></tr>
+    <tr><td>5</td><td>Ensure regulatory compliance in all payment processing changes</td><td>Zero compliance findings related to untested changes</td></tr>
+    <tr><td>6</td><td>Maintain traceability from requirement to test execution</td><td>Full traceability matrix maintained per release</td></tr>
+</table>
+
+<!-- SECTION 3 -->
+<h2 id="sec3">3. Scope</h2>
+
+<h3>3.1 In Scope</h3>
+<table>
+    <tr><th>Area</th><th>Description</th></tr>
+    <tr><td><strong>EFT Debits</strong></td><td>1-day, 2-day, and same-day debit order processing</td></tr>
+    <tr><td><strong>EFT Credits</strong></td><td>Outgoing credit payouts (batch processing)</td></tr>
+    <tr><td><strong>NAEDO</strong></td><td>Non-Authenticated Early Debit Orders including tracking</td></tr>
+    <tr><td><strong>RTC</strong></td><td>Real Time Clearance &ndash; single credit payment requests via web services</td></tr>
+    <tr><td><strong>SWIFT</strong></td><td>Outgoing SWIFT payments (MT103 &amp; MT202 message types)</td></tr>
+    <tr><td><strong>Batch File Processing</strong></td><td>REQ, VET, RSP, DIS file generation, validation, and distribution</td></tr>
+    <tr><td><strong>3rd Party Integration</strong></td><td>Onboarding, configuration, and transaction processing for subscribed 3rd parties</td></tr>
+    <tr><td><strong>BankservAfrica Interface</strong></td><td>All interactions with BankservAfrica clearing house</td></tr>
+    <tr><td><strong>Payment Gateway Validations</strong></td><td>Header, item, and trailer record validations</td></tr>
+    <tr><td><strong>BAU Changes</strong></td><td>Configuration updates, parameter changes, hotfixes, and minor enhancements</td></tr>
+    <tr><td><strong>Project Deliveries</strong></td><td>New features, system upgrades, and major enhancements</td></tr>
+</table>
+
+<h3>3.2 Out of Scope</h3>
+<table>
+    <tr><th>Area</th><th>Reason</th></tr>
+    <tr><td>Unit Testing (L1)</td><td>Developer responsibility</td></tr>
+    <tr><td>API/Integration Testing (L2)</td><td>QA Automation Engineers responsibility</td></tr>
+    <tr><td>System Testing (L3)</td><td>QA Squad responsibility (pre-UAT)</td></tr>
+    <tr><td>Performance &amp; Pen Testing</td><td>Specialist teams / tooling</td></tr>
+    <tr><td>NAEDO Recalls</td><td>Not currently in Payment Gateway scope</td></tr>
+    <tr><td>AEDO</td><td>Not currently supported</td></tr>
+    <tr><td>EFT Incoming Credits</td><td>Out of current platform scope</td></tr>
+</table>
+
+<h3>3.3 Platforms &amp; Channels Covered</h3>
+<ul>
+    <li>Exactus Back-Office System</li>
+    <li>Batch file interfaces (FTP/SFTP)</li>
+    <li>RTC Web Services</li>
+    <li>BankservAfrica integration layer</li>
+    <li>3rd Party subscriber interfaces</li>
+</ul>
+
+<!-- SECTION 4 -->
+<h2 id="sec4" class="page-break">4. UAT Governance &amp; Principles</h2>
+
+<h3>4.1 Governing Principles</h3>
+<ol>
+    <li><strong>No release without UAT sign-off</strong> &ndash; Every change to Exactus that impacts business logic, transaction processing, or regulatory compliance must pass through UAT before production deployment.</li>
+    <li><strong>Business owns UAT</strong> &ndash; While the Test Manager facilitates and coordinates, the <strong>Product Owner / Business Stakeholders</strong> are the ultimate owners of UAT outcomes and sign-off authority.</li>
+    <li><strong>Risk determines depth</strong> &ndash; Not all changes require the same level of testing. The risk-based framework (Section 6) determines the appropriate testing depth.</li>
+    <li><strong>Shift-Left engagement</strong> &ndash; The tester participates from requirements/refinement stage to identify testability gaps early.</li>
+    <li><strong>Defect prevention over detection</strong> &ndash; Active participation in requirement reviews, design walk-throughs, and acceptance criteria definition.</li>
+    <li><strong>POPIA compliance</strong> &ndash; No real customer data in UAT environments. Synthetic or masked data only.</li>
+    <li><strong>Regulatory awareness</strong> &ndash; All payment processing changes are assessed against SARB, PCH, and PCI-DSS requirements.</li>
+</ol>
+
+<h3>4.2 RACI Matrix</h3>
+<table>
+    <tr><th>Activity</th><th>Test Manager</th><th>Tester</th><th>Product Owner</th><th>Dev Lead</th><th>Business SME</th></tr>
+    <tr><td>UAT Planning</td><td>A/R</td><td>R</td><td>C</td><td>C</td><td>I</td></tr>
+    <tr><td>Test Scenario Design</td><td>A</td><td>R</td><td>R</td><td>C</td><td>C</td></tr>
+    <tr><td>Test Data Preparation</td><td>A</td><td>R</td><td>C</td><td>R</td><td>C</td></tr>
+    <tr><td>Test Execution</td><td>A</td><td>R</td><td>I</td><td>I</td><td>R</td></tr>
+    <tr><td>Defect Logging &amp; Triage</td><td>A</td><td>R</td><td>R</td><td>R</td><td>C</td></tr>
+    <tr><td>UAT Sign-Off</td><td>I</td><td>I</td><td>A/R</td><td>I</td><td>R</td></tr>
+    <tr><td>Go/No-Go Recommendation</td><td>R</td><td>C</td><td>A</td><td>C</td><td>C</td></tr>
+    <tr><td>Post-Release Validation</td><td>A</td><td>R</td><td>I</td><td>R</td><td>I</td></tr>
+</table>
+<p><strong>Legend:</strong> R = Responsible, A = Accountable, C = Consulted, I = Informed</p>
+
+<!-- SECTION 5 -->
+<h2 id="sec5" class="page-break">5. Resource Model &amp; Capacity Planning</h2>
+
+<h3>5.1 Current State</h3>
+<table>
+    <tr><th>Resource</th><th>Count</th><th>Role</th></tr>
+    <tr><td>Test Manager</td><td>1</td><td>Strategy, planning, coordination, governance, escalation</td></tr>
+    <tr><td>UAT Tester</td><td>1</td><td>Test design, execution, defect management, reporting</td></tr>
+    <tr><td>Business SMEs</td><td>Variable</td><td>Subject matter validation, UAT participation (borrowed capacity)</td></tr>
+</table>
+
+<h3>5.2 Capacity Allocation Model</h3>
+<p>Given the constraint of 1 tester, capacity is allocated as follows:</p>
+<table>
+    <tr><th>Activity Type</th><th>Allocation</th><th>Approximate Days/Month</th></tr>
+    <tr><td>Project UAT</td><td>50%</td><td>~11 days</td></tr>
+    <tr><td>BAU/Change Request UAT</td><td>30%</td><td>~6.5 days</td></tr>
+    <tr><td>Regression Testing</td><td>10%</td><td>~2 days</td></tr>
+    <tr><td>Process Improvement &amp; Documentation</td><td>5%</td><td>~1 day</td></tr>
+    <tr><td>Knowledge Transfer &amp; Upskilling</td><td>5%</td><td>~1 day</td></tr>
+</table>
+
+<h3>5.3 Capacity Augmentation Strategies</h3>
+<p>To manage demand exceeding single-tester capacity:</p>
+<table>
+    <tr><th>Strategy</th><th>Description</th><th>When Used</th></tr>
+    <tr><td><strong>Business SME Co-Testing</strong></td><td>Train and equip business users to execute predefined test scripts for their domain area</td><td>Large project releases, parallel workstreams</td></tr>
+    <tr><td><strong>Developer-Assisted Testing</strong></td><td>Developers execute technical validation scenarios in UAT environment under tester guidance</td><td>Complex integration scenarios</td></tr>
+    <tr><td><strong>Prioritised Deferral</strong></td><td>Low-risk BAU changes deferred to next available testing window</td><td>Capacity crunch periods</td></tr>
+    <tr><td><strong>Timeboxed Exploratory Testing</strong></td><td>Focused 2-hour exploratory sessions on high-risk areas in lieu of full scripted testing</td><td>When detailed scripting time unavailable</td></tr>
+    <tr><td><strong>Outsource/Contract</strong></td><td>Temporary contract resource for large project phases</td><td>Budget approval required</td></tr>
+</table>
+
+<h3>5.4 Workload Prioritisation Matrix</h3>
+<p>When multiple items compete for UAT capacity:</p>
+<table>
+    <tr><th>Priority</th><th>Criteria</th><th>Example</th></tr>
+    <tr><td><strong>P1 &ndash; Critical</strong></td><td>Regulatory mandate, financial risk, production fix</td><td>SARB compliance change, payment failure fix</td></tr>
+    <tr><td><strong>P2 &ndash; High</strong></td><td>Revenue impact, customer-facing, 3rd party SLA</td><td>New 3rd party onboarding, RTC changes</td></tr>
+    <tr><td><strong>P3 &ndash; Medium</strong></td><td>Operational improvement, internal efficiency</td><td>Batch processing enhancement</td></tr>
+    <tr><td><strong>P4 &ndash; Low</strong></td><td>Cosmetic, reporting-only, non-transactional</td><td>Report format change, UI label update</td></tr>
+</table>
+
+<!-- SECTION 6 -->
+<h2 id="sec6" class="page-break">6. Risk-Based Testing Approach</h2>
+
+<h3>6.1 Risk Assessment Framework</h3>
+<p>Every change to Exactus is assessed against two dimensions:</p>
+
+<h4>Likelihood of Failure (L):</h4>
+<table>
+    <tr><th>Score</th><th>Level</th><th>Criteria</th></tr>
+    <tr><td>3</td><td>High</td><td>New functionality, complex integration, multiple systems affected, first-time 3rd party</td></tr>
+    <tr><td>2</td><td>Medium</td><td>Modification to existing logic, single system change, known integration pattern</td></tr>
+    <tr><td>1</td><td>Low</td><td>Configuration change, parameter update, cosmetic change</td></tr>
+</table>
+
+<h4>Impact of Failure (I):</h4>
+<table>
+    <tr><th>Score</th><th>Level</th><th>Criteria</th></tr>
+    <tr><td>3</td><td>High</td><td>Financial loss (incorrect debits/credits), regulatory non-compliance, customer data exposure, reputational damage</td></tr>
+    <tr><td>2</td><td>Medium</td><td>Operational disruption, SLA breach with 3rd party, delayed processing</td></tr>
+    <tr><td>1</td><td>Low</td><td>Internal inconvenience, workaround available, no customer impact</td></tr>
+</table>
+
+<h3>6.2 Risk Score &amp; Testing Depth</h3>
+<p><strong>Risk Score = Likelihood &times; Impact</strong></p>
+<table>
+    <tr><th>Risk Score</th><th>Risk Level</th><th>Testing Depth</th><th>Test Coverage</th></tr>
+    <tr><td>7&ndash;9</td><td><strong>Critical</strong></td><td>Full regression + exploratory</td><td>100% of scenarios, all payment types</td></tr>
+    <tr><td>4&ndash;6</td><td><strong>High</strong></td><td>Targeted testing + key regression</td><td>80% of scenarios, impacted payment types</td></tr>
+    <tr><td>2&ndash;3</td><td><strong>Medium</strong></td><td>Focused testing on change area</td><td>Core positive/negative scenarios only</td></tr>
+    <tr><td>1</td><td><strong>Low</strong></td><td>Smoke test / verification</td><td>Confirmation of change + no regression on adjacent</td></tr>
+</table>
+
+<h3>6.3 Exactus-Specific Risk Areas</h3>
+<table>
+    <tr><th>Risk Area</th><th>Inherent Risk</th><th>Rationale</th></tr>
+    <tr><td>EFT Credit Payouts</td><td><strong>Critical</strong></td><td>Direct financial disbursement &ndash; incorrect amounts/accounts = financial loss</td></tr>
+    <tr><td>RTC Payments</td><td><strong>Critical</strong></td><td>Real-time, irreversible credit transactions</td></tr>
+    <tr><td>SWIFT Payments</td><td><strong>Critical</strong></td><td>International transfers, SAMOS account impact, regulatory scrutiny</td></tr>
+    <tr><td>NAEDO Debit Strikes</td><td><strong>High</strong></td><td>Customer account debits, dispute risk, tracking complexity</td></tr>
+    <tr><td>EFT Debits</td><td><strong>High</strong></td><td>Customer account debits, multiple service types (same-day, 1-day, 2-day)</td></tr>
+    <tr><td>Batch File Validations</td><td><strong>High</strong></td><td>Incorrect validations = rejected legitimate transactions or accepted invalid ones</td></tr>
+    <tr><td>3rd Party Onboarding</td><td><strong>High</strong></td><td>New integration, configuration complexity, SLA commitments</td></tr>
+    <tr><td>Cut-off Time Processing</td><td>Medium</td><td>Operational risk, not financial</td></tr>
+    <tr><td>VET Report Generation</td><td>Medium</td><td>Information quality, but no financial movement</td></tr>
+    <tr><td>Mark-off File Reconciliation</td><td>Medium</td><td>Recon accuracy for 3rd parties</td></tr>
+</table>
+
+<!-- SECTION 7 -->
+<h2 id="sec7" class="page-break">7. UAT Process Framework</h2>
+
+<h3>7.1 UAT Lifecycle</h3>
+<div class="process-flow">
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│   PLAN      │&rarr;&rarr;&rarr;│   DESIGN    │&rarr;&rarr;&rarr;│   EXECUTE   │&rarr;&rarr;&rarr;│   EVALUATE  │&rarr;&rarr;&rarr;│   CLOSE     │
+│             │    │             │    │             │    │             │    │             │
+│ - Scope     │    │ - Scenarios │    │ - Run Tests │    │ - Results   │    │ - Sign-off  │
+│ - Risk      │    │ - Data      │    │ - Log Bugs  │    │ - Metrics   │    │ - Lessons   │
+│ - Schedule  │    │ - Scripts   │    │ - Retest    │    │ - Go/No-Go  │    │ - Archive   │
+└─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘    └─────────────┘
+</div>
+
+<h3>7.2 Phase Details</h3>
+
+<h4>Phase 1: PLAN (1&ndash;2 days)</h4>
+<table>
+    <tr><th>Activity</th><th>Output</th><th>Owner</th></tr>
+    <tr><td>Review requirements / user stories / change request</td><td>Understanding of change</td><td>Tester</td></tr>
+    <tr><td>Attend requirement walkthrough / refinement</td><td>Clarified acceptance criteria</td><td>Tester + PO</td></tr>
+    <tr><td>Perform risk assessment</td><td>Risk score &amp; testing depth</td><td>Test Manager</td></tr>
+    <tr><td>Define UAT scope &amp; approach</td><td>UAT Plan (lightweight)</td><td>Test Manager</td></tr>
+    <tr><td>Identify test data needs</td><td>Data request</td><td>Tester</td></tr>
+    <tr><td>Confirm UAT environment readiness</td><td>Environment checklist</td><td>Tester + Dev</td></tr>
+</table>
+
+<h4>Phase 2: DESIGN (1&ndash;3 days)</h4>
+<table>
+    <tr><th>Activity</th><th>Output</th><th>Owner</th></tr>
+    <tr><td>Define test scenarios (positive, negative, boundary)</td><td>Test scenario catalogue</td><td>Tester</td></tr>
+    <tr><td>Map scenarios to requirements (traceability)</td><td>Traceability matrix</td><td>Tester</td></tr>
+    <tr><td>Create/update test scripts</td><td>Executable test scripts</td><td>Tester</td></tr>
+    <tr><td>Prepare test data (synthetic/masked)</td><td>Test data sets</td><td>Tester + Dev</td></tr>
+    <tr><td>Peer review scenarios with Business SME</td><td>Validated scenarios</td><td>Tester + SME</td></tr>
+</table>
+
+<h4>Phase 3: EXECUTE (2&ndash;5 days, depending on risk level)</h4>
+<table>
+    <tr><th>Activity</th><th>Output</th><th>Owner</th></tr>
+    <tr><td>Execute test scripts</td><td>Test execution log</td><td>Tester</td></tr>
+    <tr><td>Perform exploratory testing (high-risk areas)</td><td>Exploratory test notes</td><td>Tester</td></tr>
+    <tr><td>Log defects with full evidence</td><td>Defect records</td><td>Tester</td></tr>
+    <tr><td>Participate in daily defect triage</td><td>Prioritised defect list</td><td>Tester + Dev + PO</td></tr>
+    <tr><td>Retest fixed defects</td><td>Updated test results</td><td>Tester</td></tr>
+    <tr><td>Execute regression scenarios</td><td>Regression results</td><td>Tester</td></tr>
+</table>
+
+<h4>Phase 4: EVALUATE (0.5&ndash;1 day)</h4>
+<table>
+    <tr><th>Activity</th><th>Output</th><th>Owner</th></tr>
+    <tr><td>Compile test execution results</td><td>Test summary report</td><td>Tester</td></tr>
+    <tr><td>Assess exit criteria</td><td>Exit criteria assessment</td><td>Test Manager</td></tr>
+    <tr><td>Identify outstanding risks</td><td>Risk log</td><td>Test Manager</td></tr>
+    <tr><td>Present Go/No-Go recommendation</td><td>Recommendation document</td><td>Test Manager</td></tr>
+</table>
+
+<h4>Phase 5: CLOSE (0.5 day)</h4>
+<table>
+    <tr><th>Activity</th><th>Output</th><th>Owner</th></tr>
+    <tr><td>Obtain formal UAT sign-off</td><td>Signed UAT sign-off form</td><td>Product Owner</td></tr>
+    <tr><td>Archive test artefacts</td><td>Archived documentation</td><td>Tester</td></tr>
+    <tr><td>Document lessons learned</td><td>Lessons learned log</td><td>Test Manager</td></tr>
+    <tr><td>Update regression test pack</td><td>Updated regression suite</td><td>Tester</td></tr>
+</table>
+
+<!-- SECTION 8 -->
+<h2 id="sec8" class="page-break">8. Test Entry &amp; Exit Criteria</h2>
+
+<h3>8.1 UAT Entry Criteria</h3>
+<p>All of the following must be met before UAT commences:</p>
+<table>
+    <tr><th>#</th><th>Criterion</th><th>Evidence Required</th></tr>
+    <tr><td>1</td><td>System Testing (L3) completed with no outstanding Critical/High defects</td><td>System Test completion report</td></tr>
+    <tr><td>2</td><td>UAT environment deployed with correct build</td><td>Deployment confirmation from DevOps</td></tr>
+    <tr><td>3</td><td>Test data prepared and loaded</td><td>Data confirmation</td></tr>
+    <tr><td>4</td><td>Acceptance criteria clearly documented</td><td>User story / CR with AC</td></tr>
+    <tr><td>5</td><td>Known defects/limitations communicated</td><td>Release notes / known issues list</td></tr>
+    <tr><td>6</td><td>Integration points confirmed operational</td><td>Smoke test of interfaces</td></tr>
+    <tr><td>7</td><td>3rd party simulators / stubs available (where applicable)</td><td>Simulator ready confirmation</td></tr>
+</table>
+
+<h3>8.2 UAT Exit Criteria</h3>
+<table>
+    <tr><th>#</th><th>Criterion</th><th>Threshold</th></tr>
+    <tr><td>1</td><td>All P1 (Critical risk) test scenarios executed</td><td>100%</td></tr>
+    <tr><td>2</td><td>All P2 (High risk) test scenarios executed</td><td>100%</td></tr>
+    <tr><td>3</td><td>P3 (Medium risk) test scenarios executed</td><td>&ge; 80%</td></tr>
+    <tr><td>4</td><td>No outstanding Critical severity defects</td><td>0</td></tr>
+    <tr><td>5</td><td>No outstanding High severity defects (or formally risk-accepted)</td><td>0 (or PO risk acceptance documented)</td></tr>
+    <tr><td>6</td><td>Regression test scenarios passed</td><td>100% of executed scenarios</td></tr>
+    <tr><td>7</td><td>Business sign-off obtained</td><td>Formal sign-off document</td></tr>
+</table>
+
+<h3>8.3 Conditional Release Criteria</h3>
+<p>When exit criteria cannot be fully met, a <strong>conditional release</strong> may be approved with:</p>
+<ul>
+    <li>Written risk acceptance from Product Owner</li>
+    <li>Defined timeline for resolution of outstanding items</li>
+    <li>Post-implementation monitoring plan</li>
+    <li>Rollback plan documented and approved</li>
+</ul>
+
+<!-- SECTION 9 -->
+<h2 id="sec9" class="page-break">9. Test Environments &amp; Data Management</h2>
+
+<h3>9.1 Environment Requirements</h3>
+<table>
+    <tr><th>Environment</th><th>Purpose</th><th>Owner</th></tr>
+    <tr><td><strong>UAT Environment</strong></td><td>Business acceptance testing, isolated from SIT</td><td>DevOps / Infrastructure</td></tr>
+    <tr><td><strong>Integration Sandbox</strong></td><td>Testing 3rd party file exchange &amp; web service calls</td><td>DevOps</td></tr>
+    <tr><td><strong>BankservAfrica Simulator</strong></td><td>Simulating BankservAfrica VET/RSP responses</td><td>Development Team</td></tr>
+</table>
+
+<h3>9.2 Environment Expectations</h3>
+<ul>
+    <li>UAT environment must mirror production configuration (parameters, user codes, cut-off times)</li>
+    <li>Dedicated FTP paths for batch file testing (REQ, VET, RSP, DIS)</li>
+    <li>RTC web service endpoints configured and accessible</li>
+    <li>SWIFT message routing configured to test destinations</li>
+    <li>Environment refresh schedule aligned to testing calendar</li>
+</ul>
+
+<h3>9.3 Test Data Management</h3>
+<table>
+    <tr><th>Principle</th><th>Implementation</th></tr>
+    <tr><td><strong>POPIA Compliance</strong></td><td>No real customer data &ndash; synthetic data generators or masked datasets only</td></tr>
+    <tr><td><strong>Representativeness</strong></td><td>Test data must cover valid bank account numbers (passing CDV), multiple branch codes, all account types</td></tr>
+    <tr><td><strong>Reusability</strong></td><td>Standard test data sets maintained and refreshed per cycle</td></tr>
+    <tr><td><strong>Negative Scenarios</strong></td><td>Invalid data sets maintained for boundary/negative testing (invalid dates, exceeded amounts, incorrect formats)</td></tr>
+</table>
+
+<h3>9.4 Key Test Data Sets Required</h3>
+<table>
+    <tr><th>Data Set</th><th>Description</th></tr>
+    <tr><td>Valid 3rd Party configurations</td><td>User IDs, User Codes, Platforms, Modes</td></tr>
+    <tr><td>Valid bank account details</td><td>Account numbers passing CDV for multiple banks</td></tr>
+    <tr><td>Batch file templates</td><td>REQ files for EFT Debit, EFT Credit, NAEDO, SWIFT (MT103 &amp; MT202)</td></tr>
+    <tr><td>Boundary values</td><td>Min/max amounts, field length limits, date boundaries</td></tr>
+    <tr><td>Invalid data</td><td>Expired dates, invalid branch codes, special characters, exceeded field lengths</td></tr>
+    <tr><td>BankservAfrica response simulations</td><td>All VET response codes, NAEDO response codes, EFT unpaid codes</td></tr>
+    <tr><td>RTC message templates</td><td>Valid new request, duplicate detection scenarios</td></tr>
+</table>
+
+<!-- SECTION 10 -->
+<h2 id="sec10" class="page-break">10. Defect Management</h2>
+
+<h3>10.1 Defect Severity Classification</h3>
+<table>
+    <tr><th>Severity</th><th>Definition</th><th>Example in Exactus Context</th></tr>
+    <tr><td><strong>Critical</strong></td><td>System unusable, financial loss occurring, data corruption</td><td>Incorrect credit amount disbursed, duplicate payments processed, batch file processing halted</td></tr>
+    <tr><td><strong>High</strong></td><td>Major function impaired, no workaround, significant business impact</td><td>RTC rejecting valid transactions, VET file not generated, SWIFT message validation incorrectly passing invalid data</td></tr>
+    <tr><td><strong>Medium</strong></td><td>Function impaired but workaround exists, moderate impact</td><td>Incorrect response code in VET file (non-financial), mark-off file missing records</td></tr>
+    <tr><td><strong>Low</strong></td><td>Cosmetic issue, minor inconvenience, no business impact</td><td>Formatting issue in response description, field alignment in non-critical report</td></tr>
+</table>
+
+<h3>10.2 Defect Lifecycle</h3>
+<div class="process-flow">
+NEW &rarr; TRIAGED &rarr; ASSIGNED &rarr; IN PROGRESS &rarr; FIXED &rarr; READY FOR RETEST &rarr; RETESTED &rarr; CLOSED
+                                                                                    &darr;
+                                                                                REOPENED
+</div>
+
+<h3>10.3 Defect Triage</h3>
+<ul>
+    <li><strong>Frequency:</strong> Daily during active UAT execution; within 4 hours for Critical severity</li>
+    <li><strong>Participants:</strong> Test Manager, Tester, Dev Lead, Product Owner</li>
+    <li><strong>Decisions:</strong> Confirm severity, assign priority, determine fix timeline, assess release impact</li>
+</ul>
+
+<h3>10.4 Defect SLA (Target Resolution Times)</h3>
+<table>
+    <tr><th>Severity</th><th>Target Resolution</th><th>Retest Window</th></tr>
+    <tr><td>Critical</td><td>4 hours</td><td>Same day</td></tr>
+    <tr><td>High</td><td>1 business day</td><td>Next day</td></tr>
+    <tr><td>Medium</td><td>3 business days</td><td>Within sprint</td></tr>
+    <tr><td>Low</td><td>Next release</td><td>Pre-release</td></tr>
+</table>
+
+<!-- SECTION 11 -->
+<h2 id="sec11" class="page-break">11. BAU Change Testing Approach</h2>
+
+<h3>11.1 Definition of BAU Changes</h3>
+<p>BAU changes are non-project operational modifications including:</p>
+<ul>
+    <li>Configuration parameter updates (cut-off times, user limits, item limits)</li>
+    <li>New 3rd party subscriber onboarding</li>
+    <li>User code / platform additions</li>
+    <li>Hotfixes for production incidents</li>
+    <li>Minor enhancements (non-feature)</li>
+    <li>BankservAfrica-mandated changes (response code updates, entry class changes)</li>
+</ul>
+
+<h3>11.2 BAU Testing Process (Streamlined)</h3>
+<div class="process-flow">
+┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐
+│  ASSESS  │&rarr;&rarr;&rarr;│  PREPARE │&rarr;&rarr;&rarr;│  TEST    │&rarr;&rarr;&rarr;│  APPROVE │
+│  (1 hr)  │    │  (2-4hr) │    │  (0.5-2d)│    │  (1 hr)  │
+└──────────┘    └──────────┘    └──────────┘    └──────────┘
+</div>
+
+<table>
+    <tr><th>Phase</th><th>Activities</th><th>Duration</th></tr>
+    <tr><td><strong>Assess</strong></td><td>Risk assessment, determine testing depth, confirm scope</td><td>1 hour</td></tr>
+    <tr><td><strong>Prepare</strong></td><td>Select/update test scenarios from regression library, confirm test data</td><td>2&ndash;4 hours</td></tr>
+    <tr><td><strong>Test</strong></td><td>Execute targeted scenarios, verify change, confirm no regression</td><td>0.5&ndash;2 days</td></tr>
+    <tr><td><strong>Approve</strong></td><td>Document results, obtain sign-off (email approval acceptable for low-risk)</td><td>1 hour</td></tr>
+</table>
+
+<h3>11.3 BAU Change Categories &amp; Testing Depth</h3>
+<table>
+    <tr><th>Category</th><th>Risk Level</th><th>Testing Approach</th><th>Sign-Off</th></tr>
+    <tr><td>New 3rd Party Onboarding</td><td>High</td><td>Full end-to-end: file submission, VET, response, reconciliation</td><td>Formal UAT sign-off</td></tr>
+    <tr><td>Production Hotfix</td><td>Varies</td><td>Fix verification + impacted regression scenarios</td><td>Test Manager + PO email approval</td></tr>
+    <tr><td>Configuration Change</td><td>Low&ndash;Medium</td><td>Before/after verification, smoke test impacted transactions</td><td>Test Manager email approval</td></tr>
+    <tr><td>BankservAfrica Mandate</td><td>Medium&ndash;High</td><td>Impact analysis + targeted testing of affected services</td><td>Formal UAT sign-off</td></tr>
+    <tr><td>Parameter Update</td><td>Low</td><td>Verification of parameter application, boundary test</td><td>Test Manager email approval</td></tr>
+</table>
+
+<h3>11.4 Expedited Testing for Emergency Changes</h3>
+<p>For <strong>critical production fixes</strong> requiring immediate deployment:</p>
+<ol>
+    <li><strong>Pre-deployment:</strong> Verify fix in UAT environment (minimum: reproduce original issue &rarr; confirm fix)</li>
+    <li><strong>Deployment:</strong> Deploy to production with monitoring</li>
+    <li><strong>Post-deployment:</strong> Full regression of impacted area within 24 hours</li>
+    <li><strong>Documentation:</strong> Retrospective UAT sign-off within 48 hours</li>
+</ol>
+
+<!-- SECTION 12 -->
+<h2 id="sec12" class="page-break">12. Project Testing Approach</h2>
+
+<h3>12.1 Project UAT Engagement Model</h3>
+<div class="process-flow">
+REQUIREMENT PHASE          BUILD PHASE              UAT PHASE              POST-RELEASE
+      |                        |                       |                       |
+  ┌───┴───┐               ┌───┴───┐              ┌───┴───┐              ┌───┴───┐
+  │Review │               │Prepare│              │Execute│              │Monitor│
+  │  AC   │               │ Tests │              │  UAT  │              │ Prod  │
+  │Testab-│               │Environ│              │ Sign  │              │Verify │
+  │ility  │               │ Data  │              │  Off  │              │       │
+  └───────┘               └───────┘              └───────┘              └───────┘
+</div>
+
+<h3>12.2 Project UAT Phases</h3>
+<table>
+    <tr><th>Phase</th><th>Tester Involvement</th><th>Key Deliverables</th></tr>
+    <tr><td><strong>Requirements / Refinement</strong></td><td>Attend refinements, challenge acceptance criteria, identify testability gaps</td><td>Testability feedback, preliminary test scenarios</td></tr>
+    <tr><td><strong>Sprint Execution</strong></td><td>Prepare test scenarios, build test data, review designs</td><td>Test scenarios, traceability matrix, test data</td></tr>
+    <tr><td><strong>System Test Handover</strong></td><td>Receive SIT completion report, validate entry criteria</td><td>Entry criteria checklist</td></tr>
+    <tr><td><strong>UAT Execution</strong></td><td>Execute tests, log defects, retest, regression</td><td>Test execution results, defect log</td></tr>
+    <tr><td><strong>UAT Closure</strong></td><td>Compile results, present Go/No-Go</td><td>Test summary report, sign-off form</td></tr>
+    <tr><td><strong>Post-Release</strong></td><td>Production verification testing</td><td>PVT results</td></tr>
+</table>
+
+<h3>12.3 Payment-Specific Test Scenarios (Standard Library)</h3>
+
+<h4>Batch File Processing</h4>
+<table>
+    <tr><th>Scenario Category</th><th>Description</th></tr>
+    <tr><td>File Name Validation</td><td>Correct format (XXYYY88888888QQ999.ZZZ), valid 3rd party identifier, valid date, valid mode, correct file counter sequence</td></tr>
+    <tr><td>Header Record Validation</td><td>Valid User ID, User Code, Generation number sequence, date match, TEST/LIVE indicator, file name match</td></tr>
+    <tr><td>Item Record Validation</td><td>All mandatory fields present, field format compliance, CDV validation, amount range, action date validity, cut-off time compliance, lead time verification</td></tr>
+    <tr><td>Trailer Record Validation</td><td>Record count accuracy, debit/credit count match, value of debits/credits sum, hash total calculation</td></tr>
+    <tr><td>VET File Generation</td><td>Successful VET with transaction references, failed VET with correct error codes, threshold rejection</td></tr>
+    <tr><td>Response File Processing</td><td>Success responses, failure responses with correct codes, dispute file processing</td></tr>
+    <tr><td>End-to-End Flow</td><td>REQ &rarr; VET &rarr; Forward to BankservAfrica &rarr; RSP &rarr; 3rd Party</td></tr>
+</table>
+
+<h4>RTC (Real Time Clearance)</h4>
+<table>
+    <tr><th>Scenario Category</th><th>Description</th></tr>
+    <tr><td>New Request (Status N)</td><td>Valid credit request submission via web service</td></tr>
+    <tr><td>ACK Response (Status A)</td><td>Successful validation acknowledgement</td></tr>
+    <tr><td>VET Rejection (Status V)</td><td>Validation failure with correct response code</td></tr>
+    <tr><td>Pending (Status P)</td><td>Store and forward scenarios, overnight persistence</td></tr>
+    <tr><td>Success (Status S)</td><td>End-to-end successful credit with response code 00</td></tr>
+    <tr><td>Failed (Status F)</td><td>Terminal failure from issuing bank with correct response code</td></tr>
+    <tr><td>Duplicate Detection</td><td>Same amount, same account, same day rejection</td></tr>
+    <tr><td>Boundary Testing</td><td>Min/max amounts, field length limits, invalid characters</td></tr>
+</table>
+
+<h4>SWIFT Processing</h4>
+<table>
+    <tr><th>Scenario Category</th><th>Description</th></tr>
+    <tr><td>MT103 Processing</td><td>Individual payment with mandatory address fields</td></tr>
+    <tr><td>MT202 Processing</td><td>Institution-to-institution with zero-filled/blank fields</td></tr>
+    <tr><td>REC Code Validation</td><td>All valid REC codes accepted, invalid codes rejected</td></tr>
+    <tr><td>Detail of Charges</td><td>OUR, SHA, BEN validation</td></tr>
+    <tr><td>VET Response</td><td>Successful and failed VET generation</td></tr>
+    <tr><td>SWIFT RSP</td><td>SAMOS confirmation response to 3rd party</td></tr>
+</table>
+
+<!-- SECTION 13 -->
+<h2 id="sec13" class="page-break">13. Communication &amp; Reporting</h2>
+
+<h3>13.1 Communication Plan</h3>
+<table>
+    <tr><th>Communication</th><th>Audience</th><th>Frequency</th><th>Medium</th></tr>
+    <tr><td>UAT Status Update</td><td>Project Team, PO</td><td>Daily (during execution)</td><td>Email / Stand-up</td></tr>
+    <tr><td>Defect Summary</td><td>Dev Lead, PO</td><td>Daily (during execution)</td><td>Jira Dashboard / Email</td></tr>
+    <tr><td>UAT Readiness Assessment</td><td>Stakeholders</td><td>Before UAT start</td><td>Meeting + Document</td></tr>
+    <tr><td>Go/No-Go Recommendation</td><td>Release Board</td><td>Before deployment</td><td>Meeting + Document</td></tr>
+    <tr><td>UAT Completion Report</td><td>All stakeholders</td><td>After UAT closure</td><td>Formal Document</td></tr>
+    <tr><td>Monthly Quality Metrics</td><td>Management</td><td>Monthly</td><td>Report / Presentation</td></tr>
+</table>
+
+<h3>13.2 Reporting Metrics</h3>
+<table>
+    <tr><th>Metric</th><th>Description</th><th>Target</th></tr>
+    <tr><td>Test Execution Rate</td><td>% of planned scenarios executed</td><td>&ge; 95% (P1/P2), &ge; 80% (P3)</td></tr>
+    <tr><td>Defect Detection Rate</td><td>Defects found per test cycle</td><td>Tracked (trend improvement)</td></tr>
+    <tr><td>Defect Fix Turnaround</td><td>Average time from defect logged to retested</td><td>&lt; 2 business days</td></tr>
+    <tr><td>Escaped Defect Rate</td><td>Production defects in areas covered by UAT</td><td>&lt; 2 per quarter</td></tr>
+    <tr><td>UAT Cycle Time</td><td>Days from UAT start to sign-off</td><td>Within planned window</td></tr>
+    <tr><td>Re-open Rate</td><td>% of defects reopened after fix</td><td>&lt; 10%</td></tr>
+    <tr><td>Sign-Off Compliance</td><td>% of releases with formal sign-off</td><td>100%</td></tr>
+</table>
+
+<h3>13.3 UAT Status Dashboard</h3>
+<div class="process-flow">
+╔══════════════════════════════════════════════════════════════╗
+║  EXACTUS UAT STATUS - [Release/CR Name] - [Date]           ║
+╠══════════════════════════════════════════════════════════════╣
+║  Scenarios: Planned [XX] | Executed [XX] | Passed [XX]     ║
+║  Defects:   Critical [X] | High [X] | Medium [X] | Low [X] ║
+║  Status:    [ON TRACK / AT RISK / BLOCKED]                 ║
+║  Blockers:  [Description or "None"]                        ║
+║  Next Step: [Activity]                                     ║
+╚══════════════════════════════════════════════════════════════╝
+</div>
+
+<!-- SECTION 14 -->
+<h2 id="sec14" class="page-break">14. Tools &amp; Artefacts</h2>
+
+<h3>14.1 Tooling Landscape</h3>
+<table>
+    <tr><th>Purpose</th><th>Tool</th><th>Usage</th></tr>
+    <tr><td>Test Management</td><td>Jira / Azure DevOps / Excel</td><td>Test case repository, execution tracking</td></tr>
+    <tr><td>Defect Management</td><td>Jira / Azure DevOps</td><td>Defect logging, workflow, reporting</td></tr>
+    <tr><td>Test Data</td><td>Synthetic Data Generator / Excel</td><td>Test data preparation and management</td></tr>
+    <tr><td>Batch File Creation</td><td>Text Editor / Custom Scripts</td><td>Creating REQ test files (pipe-delimited CSV)</td></tr>
+    <tr><td>File Transfer Testing</td><td>WinSCP / SFTP Client</td><td>Testing batch file delivery</td></tr>
+    <tr><td>Web Service Testing</td><td>Postman / SoapUI</td><td>RTC web service request testing</td></tr>
+    <tr><td>Documentation</td><td>MS Word / Confluence</td><td>Test plans, reports, sign-off forms</td></tr>
+    <tr><td>Communication</td><td>MS Teams / Email</td><td>Status updates, defect triage</td></tr>
+</table>
+
+<h3>14.2 Key Artefacts (Per Release)</h3>
+<table>
+    <tr><th>Artefact</th><th>Template Available</th><th>Storage Location</th></tr>
+    <tr><td>UAT Plan (Lightweight)</td><td>Yes &ndash; Appendix A</td><td>[Document Repository]</td></tr>
+    <tr><td>Test Scenarios &amp; Scripts</td><td>Yes &ndash; Appendix B</td><td>[Test Management Tool]</td></tr>
+    <tr><td>Traceability Matrix</td><td>Yes &ndash; Appendix C</td><td>[Document Repository]</td></tr>
+    <tr><td>Test Execution Log</td><td>Yes</td><td>[Test Management Tool]</td></tr>
+    <tr><td>Defect Log</td><td>Standard workflow</td><td>[Jira / Azure DevOps]</td></tr>
+    <tr><td>UAT Summary Report</td><td>Yes &ndash; Appendix D</td><td>[Document Repository]</td></tr>
+    <tr><td>UAT Sign-Off Form</td><td>Yes &ndash; Appendix E</td><td>[Document Repository]</td></tr>
+    <tr><td>Go/No-Go Assessment</td><td>Yes &ndash; Appendix F</td><td>[Document Repository]</td></tr>
+</table>
+
+<!-- SECTION 15 -->
+<h2 id="sec15" class="page-break">15. Continuous Improvement</h2>
+
+<h3>15.1 Improvement Mechanisms</h3>
+<table>
+    <tr><th>Mechanism</th><th>Frequency</th><th>Purpose</th></tr>
+    <tr><td>UAT Retrospective</td><td>After each major release</td><td>Identify what worked/didn&rsquo;t, improvement actions</td></tr>
+    <tr><td>Escaped Defect Analysis</td><td>Per occurrence</td><td>Root cause analysis, test gap identification</td></tr>
+    <tr><td>Regression Suite Review</td><td>Quarterly</td><td>Update suite based on new risks and past defects</td></tr>
+    <tr><td>Test Scenario Library Enrichment</td><td>Ongoing</td><td>Add scenarios from production defects, new features</td></tr>
+    <tr><td>Process Efficiency Review</td><td>Quarterly</td><td>Identify automation opportunities, reduce overhead</td></tr>
+</table>
+
+<h3>15.2 Regression Test Pack Maintenance</h3>
+<p>The Exactus regression test pack is a living document, enriched through:</p>
+<ul>
+    <li><strong>New features tested</strong> &rarr; Key scenarios added to regression</li>
+    <li><strong>Production defects</strong> &rarr; Corresponding test scenarios added</li>
+    <li><strong>BankservAfrica changes</strong> &rarr; Updated response code coverage</li>
+    <li><strong>3rd Party onboarding</strong> &rarr; Platform-specific scenarios added</li>
+</ul>
+
+<h3>15.3 Future State Roadmap</h3>
+<table>
+    <tr><th>Initiative</th><th>Benefit</th><th>Priority</th><th>Dependencies</th></tr>
+    <tr><td>Automated batch file validation scripts</td><td>Reduce manual file creation/checking time by 60%</td><td>High</td><td>Scripting capability</td></tr>
+    <tr><td>RTC automated test suite (Postman collections)</td><td>Repeatable RTC regression in minutes</td><td>High</td><td>Postman / RestAssured</td></tr>
+    <tr><td>Standardised test data refresh automation</td><td>Eliminate manual data preparation</td><td>Medium</td><td>DevOps support</td></tr>
+    <tr><td>Business SME self-service test execution portal</td><td>Scale testing capacity without headcount</td><td>Medium</td><td>Tool investment</td></tr>
+    <tr><td>Additional tester recruitment</td><td>Sustainable capacity</td><td>High</td><td>Budget approval</td></tr>
+</table>
+
+<!-- SECTION 16 -->
+<h2 id="sec16" class="page-break">16. Risks, Constraints &amp; Mitigations</h2>
+
+<h3>16.1 Strategy Risks</h3>
+<table>
+    <tr><th>#</th><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr>
+    <tr><td>1</td><td>Single tester becomes unavailable (illness, resignation)</td><td>Medium</td><td>Critical</td><td>Cross-train business SME on core test execution; document all processes; maintain test automation scripts</td></tr>
+    <tr><td>2</td><td>Concurrent project and BAU demands exceed capacity</td><td>High</td><td>High</td><td>Strict prioritisation matrix; escalate to management for deferral decisions; leverage business SMEs</td></tr>
+    <tr><td>3</td><td>UAT environment instability delays testing</td><td>Medium</td><td>High</td><td>Environment health checks before UAT start; dedicated environment with change control</td></tr>
+    <tr><td>4</td><td>Inadequate test data availability</td><td>Medium</td><td>Medium</td><td>Pre-built test data library; synthetic data generator; advance data requests</td></tr>
+    <tr><td>5</td><td>Business SMEs unavailable for UAT participation</td><td>Medium</td><td>High</td><td>Pre-agreed UAT calendars; PO accountability for SME availability; escalation path</td></tr>
+    <tr><td>6</td><td>Requirements clarity insufficient for test design</td><td>Medium</td><td>Medium</td><td>Shift-left engagement; mandatory acceptance criteria before sprint planning</td></tr>
+    <tr><td>7</td><td>BankservAfrica simulator not reflecting production behaviour</td><td>Low</td><td>High</td><td>Regular simulator updates; flag discrepancies; maintain known limitations register</td></tr>
+</table>
+
+<h3>16.2 Constraints</h3>
+<table>
+    <tr><th>Constraint</th><th>Impact</th><th>Management Approach</th></tr>
+    <tr><td>1 dedicated tester</td><td>Limited throughput, single point of failure</td><td>Risk-based prioritisation, business partnership, process efficiency</td></tr>
+    <tr><td>Shared UAT environment</td><td>Potential conflicts with other teams</td><td>Booking system, environment coordinator</td></tr>
+    <tr><td>No real production data for testing</td><td>Test data may not cover all edge cases</td><td>Comprehensive synthetic data strategy, production defect feedback loop</td></tr>
+    <tr><td>BankservAfrica testing windows</td><td>Limited availability for end-to-end integration testing</td><td>Plan around BankservAfrica schedules, use simulators for majority of testing</td></tr>
+</table>
+
+<!-- SECTION 17 -->
+<h2 id="sec17" class="page-break">17. Appendices</h2>
+
+<h3>Appendix A: Lightweight UAT Plan Template</h3>
+<div class="sign-off-box">
+    <p><strong>UAT PLAN &ndash; [Change/Project Name]</strong></p>
+    <hr>
+    <p><strong>Release/CR:</strong> [Reference]</p>
+    <p><strong>Date:</strong> [Date]</p>
+    <p><strong>Risk Score:</strong> [X] (L[X] &times; I[X])</p>
+    <p><strong>Testing Depth:</strong> [Critical/High/Medium/Low]</p>
+    <br>
+    <p><strong>SCOPE:</strong></p>
+    <ul>
+        <li>What is being tested: [Description]</li>
+        <li>What is NOT being tested: [Exclusions]</li>
+    </ul>
+    <p><strong>APPROACH:</strong></p>
+    <ul>
+        <li>Testing type: [Scripted / Exploratory / Both]</li>
+        <li>Estimated effort: [X days]</li>
+        <li>Business SME required: [Yes/No &ndash; Name]</li>
+    </ul>
+    <p><strong>ENTRY CRITERIA STATUS:</strong></p>
+    <ul>
+        <li>&#9744; SIT Complete</li>
+        <li>&#9744; Environment Ready</li>
+        <li>&#9744; Test Data Available</li>
+        <li>&#9744; Acceptance Criteria Clear</li>
+    </ul>
+    <p><strong>SCHEDULE:</strong></p>
+    <ul>
+        <li>UAT Start: [Date]</li>
+        <li>UAT End: [Date]</li>
+        <li>Sign-off Target: [Date]</li>
+    </ul>
+    <p><strong>KEY SCENARIOS:</strong> [Count]</p>
+    <ul>
+        <li>P1 Critical: [X]</li>
+        <li>P2 High: [X]</li>
+        <li>P3 Medium: [X]</li>
+    </ul>
+</div>
+
+<h3>Appendix B: Test Scenario Template</h3>
+<table>
+    <tr><th>ID</th><th>Scenario</th><th>Priority</th><th>Pre-conditions</th><th>Steps</th><th>Expected Result</th><th>Actual Result</th><th>Status</th></tr>
+    <tr><td>TS-001</td><td></td><td>P1/P2/P3</td><td></td><td></td><td></td><td></td><td>Pass/Fail/Blocked</td></tr>
+    <tr><td>TS-002</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>TS-003</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h3>Appendix C: Traceability Matrix Template</h3>
+<table>
+    <tr><th>Requirement ID</th><th>Requirement Description</th><th>Test Scenario IDs</th><th>Risk Level</th><th>UAT Status</th></tr>
+    <tr><td>REQ-001</td><td></td><td>TS-001, TS-002</td><td>High</td><td>Pass</td></tr>
+    <tr><td>REQ-002</td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<h3>Appendix D: UAT Summary Report Template</h3>
+<div class="sign-off-box">
+    <p><strong>UAT SUMMARY REPORT</strong></p>
+    <hr>
+    <p><strong>Release:</strong> [Name/Version]</p>
+    <p><strong>Period:</strong> [Start Date] &ndash; [End Date]</p>
+    <p><strong>Prepared By:</strong> [Name]</p>
+    <p><strong>Date:</strong> [Date]</p>
+    <br>
+    <p><strong>1. EXECUTIVE SUMMARY</strong></p>
+    <p>[1&ndash;2 sentence overall assessment]</p>
+    <br>
+    <p><strong>2. SCOPE TESTED</strong></p>
+    <p>[What was covered]</p>
+    <br>
+    <p><strong>3. TEST EXECUTION SUMMARY</strong></p>
+    <table>
+        <tr><th>Priority</th><th>Planned</th><th>Executed</th><th>Passed</th><th>Failed</th></tr>
+        <tr><td>P1 Critical</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>P2 High</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>P3 Medium</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td><strong>TOTAL</strong></td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <br>
+    <p><strong>4. DEFECT SUMMARY</strong></p>
+    <table>
+        <tr><th>Severity</th><th>Found</th><th>Fixed</th><th>Open</th><th>Risk Accepted</th></tr>
+        <tr><td>Critical</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>High</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Medium</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>Low</td><td></td><td></td><td></td><td></td></tr>
+    </table>
+    <br>
+    <p><strong>5. EXIT CRITERIA ASSESSMENT</strong></p>
+    <ul>
+        <li>&#9744; All P1 scenarios executed (100%)</li>
+        <li>&#9744; All P2 scenarios executed (100%)</li>
+        <li>&#9744; P3 scenarios executed (&ge;80%)</li>
+        <li>&#9744; No Critical defects open</li>
+        <li>&#9744; No High defects open (or risk accepted)</li>
+        <li>&#9744; Regression passed</li>
+    </ul>
+    <br>
+    <p><strong>6. RECOMMENDATION</strong></p>
+    <p>[GO / NO-GO / CONDITIONAL GO]</p>
+    <br>
+    <p><strong>7. OUTSTANDING RISKS</strong></p>
+    <p>[If conditional, list risks and acceptance]</p>
+</div>
+
+<h3>Appendix E: UAT Sign-Off Form</h3>
+<div class="sign-off-box">
+    <p><strong>UAT SIGN-OFF</strong></p>
+    <hr>
+    <p><strong>Release/Change:</strong> [Name]</p>
+    <p><strong>UAT Period:</strong> [Start] &ndash; [End]</p>
+    <br>
+    <p>I confirm that User Acceptance Testing has been completed for the above release/change, and the solution meets the agreed business requirements and acceptance criteria.</p>
+    <br>
+    <ul>
+        <li>&#9744; All acceptance criteria verified</li>
+        <li>&#9744; Test results reviewed and accepted</li>
+        <li>&#9744; Outstanding defects reviewed and risk accepted (if applicable)</li>
+        <li>&#9744; Solution is approved for production deployment</li>
+    </ul>
+    <br>
+    <p><strong>Outstanding Items (if any):</strong></p>
+    <p>[List any deferred items or conditions]</p>
+    <br>
+    <table>
+        <tr><td><strong>Name:</strong></td><td style="width:60%;border-bottom:1px solid #333"></td></tr>
+        <tr><td><strong>Role:</strong></td><td style="border-bottom:1px solid #333"></td></tr>
+        <tr><td><strong>Date:</strong></td><td style="border-bottom:1px solid #333"></td></tr>
+        <tr><td><strong>Signature:</strong></td><td style="border-bottom:1px solid #333; height:40px;"></td></tr>
+    </table>
+</div>
+
+<h3>Appendix F: Exactus Batch File Quick-Reference (For Test Design)</h3>
+
+<p><strong>File Naming Convention:</strong> <code>XXYYY88888888QQ999.ZZZ</code></p>
+<table>
+    <tr><th>Component</th><th>Length</th><th>Description</th></tr>
+    <tr><td>XX</td><td>2</td><td>3rd Party Identifier</td></tr>
+    <tr><td>YYY</td><td>3</td><td>Platform (EFD/EFC/EDO/SWI)</td></tr>
+    <tr><td>88888888</td><td>8</td><td>Date (yyyymmdd)</td></tr>
+    <tr><td>QQ</td><td>2</td><td>Mode (AD=Add Debit, AC=Add Credit)</td></tr>
+    <tr><td>999</td><td>3</td><td>File Counter (starts at 001 daily)</td></tr>
+    <tr><td>.ZZZ</td><td>3</td><td>Extension (REQ/VET/RSP/DIS)</td></tr>
+</table>
+
+<p><strong>Batch Structure:</strong> Header (HR) | Item Records (IR) | Trailer (TR) &ndash; Pipe delimited CSV</p>
+
+<p><strong>Key Validation Response Code Prefixes:</strong></p>
+<table>
+    <tr><th>Prefix</th><th>Area</th></tr>
+    <tr><td>F0xx</td><td>File name errors</td></tr>
+    <tr><td>H0xx</td><td>Header record errors</td></tr>
+    <tr><td>I0xx</td><td>Item record errors</td></tr>
+    <tr><td>IS0x</td><td>SWIFT-specific item errors</td></tr>
+    <tr><td>T0xx</td><td>Trailer record errors</td></tr>
+    <tr><td>G0xx</td><td>General processing errors</td></tr>
+    <tr><td>R0x</td><td>RTC response codes</td></tr>
+</table>
+
+<br><br>
+<hr>
+<p class="center"><em>This strategy is a living document and will be reviewed quarterly or upon significant change to the Exactus platform, team structure, or organisational testing requirements.</em></p>
+<p class="center"><strong>--- END OF DOCUMENT ---</strong></p>
+
+</body>
+</html>
