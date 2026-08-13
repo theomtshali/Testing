@@ -1,0 +1,122 @@
+Test Case ID,Test Type,Test Scenario,Test Case Description,Pre-Conditions,Step #,Test Step Description,Test Data,Expected Result,Actual Result,Pass/Fail,Priority,Severity,Tested By,Date Tested,Defect ID,Remarks
+TC_001,Positive,Transaction Reversal - Balance Restoration,"Verify successful reversal of transactions restores GL 13309409 to original balance of R15,182.63 cr","1. Curator GL account 13309409 exists in the system
+2. Incorrect transactions have been posted to the account
+3. User has appropriate access/permissions to perform reversals",1,Navigate to option 779,System access credentials,Option 779 screen is displayed successfully,,,,High,Critical,,,,
+TC_001,Positive,Transaction Reversal - Balance Restoration,"Verify successful reversal of transactions restores GL 13309409 to original balance of R15,182.63 cr","1. Curator GL account 13309409 exists in the system
+2. Incorrect transactions have been posted to the account
+3. User has appropriate access/permissions to perform reversals",2,Enter GL number 13309409,GL Number: 13309409,Account details for GL 13309409 are displayed,,,,High,Critical,,,,
+TC_001,Positive,Transaction Reversal - Balance Restoration,"Verify successful reversal of transactions restores GL 13309409 to original balance of R15,182.63 cr","1. Curator GL account 13309409 exists in the system
+2. Incorrect transactions have been posted to the account
+3. User has appropriate access/permissions to perform reversals",3,Identify the incorrect transactions to be reversed,List of transaction references,Incorrect transactions are clearly identified,,,,High,Critical,,,,
+TC_001,Positive,Transaction Reversal - Balance Restoration,"Verify successful reversal of transactions restores GL 13309409 to original balance of R15,182.63 cr","1. Curator GL account 13309409 exists in the system
+2. Incorrect transactions have been posted to the account
+3. User has appropriate access/permissions to perform reversals",4,Initiate the reversal process for each identified transaction,Transaction references and amounts,Reversal confirmation prompt is displayed,,,,High,Critical,,,,
+TC_001,Positive,Transaction Reversal - Balance Restoration,"Verify successful reversal of transactions restores GL 13309409 to original balance of R15,182.63 cr","1. Curator GL account 13309409 exists in the system
+2. Incorrect transactions have been posted to the account
+3. User has appropriate access/permissions to perform reversals",5,Confirm the reversal,N/A,System confirms reversal processed successfully,,,,High,Critical,,,,
+TC_001,Positive,Transaction Reversal - Balance Restoration,"Verify successful reversal of transactions restores GL 13309409 to original balance of R15,182.63 cr","1. Curator GL account 13309409 exists in the system
+2. Incorrect transactions have been posted to the account
+3. User has appropriate access/permissions to perform reversals",6,"Verify the balance on option 779 using number 13309409","Expected Balance: R15,182.63 cr","Balance on GL 13309409 shows R15,182.63 cr",,,,High,Critical,,,,
+TC_002,Positive,Transaction History Validation,Verify the reversed transactions appear in the transaction history with correct reversal entries,"1. GL 13309409 exists
+2. Transaction reversal has been initiated and completed",1,Navigate to option 779,System access credentials,Option 779 screen is displayed,,,,High,Major,,,,
+TC_002,Positive,Transaction History Validation,Verify the reversed transactions appear in the transaction history with correct reversal entries,"1. GL 13309409 exists
+2. Transaction reversal has been initiated and completed",2,Enter GL number 13309409,GL Number: 13309409,Account details are displayed,,,,High,Major,,,,
+TC_002,Positive,Transaction History Validation,Verify the reversed transactions appear in the transaction history with correct reversal entries,"1. GL 13309409 exists
+2. Transaction reversal has been initiated and completed",3,Access transaction history/audit trail for GL 13309409,N/A,Transaction history is displayed with all entries,,,,High,Major,,,,
+TC_002,Positive,Transaction History Validation,Verify the reversed transactions appear in the transaction history with correct reversal entries,"1. GL 13309409 exists
+2. Transaction reversal has been initiated and completed",4,Locate the reversal entries in the transaction history,Reversal transaction references,"Reversal entries are present with correct date, amount, and reference",,,,High,Major,,,,
+TC_003,Positive,Exact Balance Verification,"Verify the balance after reversal matches exactly R15,182.63 cr (to the cent)","1. All reversals have been processed
+2. GL 13309409 is accessible",1,Navigate to option 779,System access credentials,Option 779 screen is displayed,,,,High,Critical,,,,
+TC_003,Positive,Exact Balance Verification,"Verify the balance after reversal matches exactly R15,182.63 cr (to the cent)","1. All reversals have been processed
+2. GL 13309409 is accessible",2,Enter GL number 13309409,GL Number: 13309409,Account balance is displayed,,,,High,Critical,,,,
+TC_003,Positive,Exact Balance Verification,"Verify the balance after reversal matches exactly R15,182.63 cr (to the cent)","1. All reversals have been processed
+2. GL 13309409 is accessible",3,Record the displayed balance,N/A,Balance value is noted,,,,High,Critical,,,,
+TC_003,Positive,Exact Balance Verification,"Verify the balance after reversal matches exactly R15,182.63 cr (to the cent)","1. All reversals have been processed
+2. GL 13309409 is accessible",4,"Compare displayed balance with expected value of R15,182.63 cr","Expected: R15,182.63 cr","Balance is exactly R15,182.63 cr with no cent variance",,,,High,Critical,,,,
+TC_004,Positive,Credit Indicator Verification,Verify the GL account balance indicator shows 'cr' (credit) after reversal,1. Reversals have been completed on GL 13309409,1,Navigate to option 779,System access credentials,Option 779 screen is displayed,,,,High,Critical,,,,
+TC_004,Positive,Credit Indicator Verification,Verify the GL account balance indicator shows 'cr' (credit) after reversal,1. Reversals have been completed on GL 13309409,2,Enter GL number 13309409,GL Number: 13309409,Account balance is displayed,,,,High,Critical,,,,
+TC_004,Positive,Credit Indicator Verification,Verify the GL account balance indicator shows 'cr' (credit) after reversal,1. Reversals have been completed on GL 13309409,3,Verify the balance sign/indicator,Expected: Credit (cr),"Balance shows R15,182.63 with credit (cr) indicator, not debit (dr)",,,,High,Critical,,,,
+TC_005,Positive,Individual Reversal Amount Accuracy,Verify that individual transaction reversals post with correct amounts,"1. GL 13309409 exists
+2. List of incorrect transactions identified with their individual amounts",1,Identify each incorrect transaction and its amount,Transaction list with amounts,All incorrect transactions and amounts documented,,,,Medium,Major,,,,
+TC_005,Positive,Individual Reversal Amount Accuracy,Verify that individual transaction reversals post with correct amounts,"1. GL 13309409 exists
+2. List of incorrect transactions identified with their individual amounts",2,Process reversal for the first transaction,Transaction reference and amount,Reversal posts for the exact amount of the original transaction,,,,Medium,Major,,,,
+TC_005,Positive,Individual Reversal Amount Accuracy,Verify that individual transaction reversals post with correct amounts,"1. GL 13309409 exists
+2. List of incorrect transactions identified with their individual amounts",3,Verify running balance after the first reversal,Expected running balance,Running balance is correct after first reversal,,,,Medium,Major,,,,
+TC_005,Positive,Individual Reversal Amount Accuracy,Verify that individual transaction reversals post with correct amounts,"1. GL 13309409 exists
+2. List of incorrect transactions identified with their individual amounts",4,Repeat steps 2-3 for each remaining transaction,Remaining transaction references,Each reversal amount matches original transaction exactly,,,,Medium,Major,,,,
+TC_006,Positive,Real-Time Balance Update,Verify option 779 correctly displays the updated balance in real-time after reversals,"1. GL 13309409 exists
+2. User has access to process reversals",1,Note current balance on option 779 for GL 13309409,GL Number: 13309409,Current balance is recorded,,,,Medium,Minor,,,,
+TC_006,Positive,Real-Time Balance Update,Verify option 779 correctly displays the updated balance in real-time after reversals,"1. GL 13309409 exists
+2. User has access to process reversals",2,Process a reversal on GL 13309409,Reversal transaction details,Reversal confirmation received,,,,Medium,Minor,,,,
+TC_006,Positive,Real-Time Balance Update,Verify option 779 correctly displays the updated balance in real-time after reversals,"1. GL 13309409 exists
+2. User has access to process reversals",3,Immediately navigate to option 779 and enter 13309409,GL Number: 13309409,Updated balance is displayed immediately without delay,,,,Medium,Minor,,,,
+TC_007,Positive,No Impact on Other Accounts,Verify no other GL accounts are affected by the reversal on 13309409,"1. Related/linked GL accounts identified
+2. Balances of related accounts noted before reversal",1,Note balances of related GL accounts before reversal,Related GL account numbers,Pre-reversal balances documented for all related accounts,,,,Medium,Major,,,,
+TC_007,Positive,No Impact on Other Accounts,Verify no other GL accounts are affected by the reversal on 13309409,"1. Related/linked GL accounts identified
+2. Balances of related accounts noted before reversal",2,Process the reversals on GL 13309409,GL Number: 13309409,Reversals processed successfully,,,,Medium,Major,,,,
+TC_007,Positive,No Impact on Other Accounts,Verify no other GL accounts are affected by the reversal on 13309409,"1. Related/linked GL accounts identified
+2. Balances of related accounts noted before reversal",3,Check balances of all related GL accounts after reversal,Related GL account numbers,All related accounts retain their pre-reversal balances,,,,Medium,Major,,,,
+TC_007,Positive,No Impact on Other Accounts,Verify no other GL accounts are affected by the reversal on 13309409,"1. Related/linked GL accounts identified
+2. Balances of related accounts noted before reversal",4,Confirm no unintended journal entries on other accounts,N/A,No unexpected entries found on other GL accounts,,,,Medium,Major,,,,
+TC_008,Negative,Invalid GL Number,Verify reversal cannot be processed with an invalid GL number,"1. User has reversal permissions
+2. System is accessible",1,Navigate to the reversal function,System access credentials,Reversal function screen is displayed,,,,Medium,Major,,,,
+TC_008,Negative,Invalid GL Number,Verify reversal cannot be processed with an invalid GL number,"1. User has reversal permissions
+2. System is accessible",2,Enter an invalid GL number,GL Number: 00000000,GL number is entered,,,,Medium,Major,,,,
+TC_008,Negative,Invalid GL Number,Verify reversal cannot be processed with an invalid GL number,"1. User has reversal permissions
+2. System is accessible",3,Attempt to process the reversal,N/A,"System displays error message: 'Invalid GL number' and does not process the reversal",,,,Medium,Major,,,,
+TC_009,Negative,Duplicate Reversal Prevention,Verify the same transaction cannot be reversed twice,"1. A transaction on GL 13309409 has already been successfully reversed
+2. Reversal reference is available",1,Identify a transaction that has already been reversed on GL 13309409,Previously reversed transaction reference,Transaction identified,,,,High,Critical,,,,
+TC_009,Negative,Duplicate Reversal Prevention,Verify the same transaction cannot be reversed twice,"1. A transaction on GL 13309409 has already been successfully reversed
+2. Reversal reference is available",2,Attempt to reverse the same transaction again,Same transaction reference,System prevents duplicate reversal,,,,High,Critical,,,,
+TC_009,Negative,Duplicate Reversal Prevention,Verify the same transaction cannot be reversed twice,"1. A transaction on GL 13309409 has already been successfully reversed
+2. Reversal reference is available",3,Observe system response,N/A,"Error/warning message displayed: 'Transaction already reversed' or equivalent",,,,High,Critical,,,,
+TC_009,Negative,Duplicate Reversal Prevention,Verify the same transaction cannot be reversed twice,"1. A transaction on GL 13309409 has already been successfully reversed
+2. Reversal reference is available",4,Verify GL 13309409 balance is unchanged,GL Number: 13309409,"Balance remains at R15,182.63 cr (unaffected by rejected duplicate)",,,,High,Critical,,,,
+TC_010,Negative,Unauthorized Access,Verify unauthorized user cannot perform transaction reversals,"1. User without reversal permissions is available
+2. GL 13309409 has transactions to reverse",1,Log in with a user account that does not have reversal permissions,Non-authorized user credentials,User successfully logged in,,,,High,Critical,,,,
+TC_010,Negative,Unauthorized Access,Verify unauthorized user cannot perform transaction reversals,"1. User without reversal permissions is available
+2. GL 13309409 has transactions to reverse",2,Navigate to the reversal function,N/A,Access denied message is displayed OR reversal option is not visible,,,,High,Critical,,,,
+TC_010,Negative,Unauthorized Access,Verify unauthorized user cannot perform transaction reversals,"1. User without reversal permissions is available
+2. GL 13309409 has transactions to reverse",3,"If accessible, attempt to reverse a transaction on GL 13309409",GL Number: 13309409,System denies the reversal with 'Insufficient permissions' message,,,,High,Critical,,,,
+TC_011,Negative,Zero Amount Reversal,Verify system handles reversal of a zero-amount transaction gracefully,"1. GL 13309409 exists
+2. User has reversal permissions",1,Navigate to the reversal function,System access credentials,Reversal function is accessible,,,,Low,Minor,,,,
+TC_011,Negative,Zero Amount Reversal,Verify system handles reversal of a zero-amount transaction gracefully,"1. GL 13309409 exists
+2. User has reversal permissions",2,Attempt to process a reversal with zero amount,"GL Number: 13309409
+Amount: R0.00",System rejects the zero-amount reversal with appropriate message or handles without affecting balance,,,,Low,Minor,,,,
+TC_011,Negative,Zero Amount Reversal,Verify system handles reversal of a zero-amount transaction gracefully,"1. GL 13309409 exists
+2. User has reversal permissions",3,Verify GL 13309409 balance is unchanged,"Expected: R15,182.63 cr",Balance remains unchanged,,,,Low,Minor,,,,
+TC_012,Negative,Locked/Suspended Account,Verify reversal does not process if GL account 13309409 is locked/suspended,"1. GL 13309409 has been temporarily locked or suspended
+2. User has reversal permissions",1,Confirm GL account 13309409 is in locked/suspended status,GL Number: 13309409,Account status shows locked/suspended,,,,Medium,Major,,,,
+TC_012,Negative,Locked/Suspended Account,Verify reversal does not process if GL account 13309409 is locked/suspended,"1. GL 13309409 has been temporarily locked or suspended
+2. User has reversal permissions",2,Attempt to process a transaction reversal on GL 13309409,Reversal transaction details,System prevents the reversal,,,,Medium,Major,,,,
+TC_012,Negative,Locked/Suspended Account,Verify reversal does not process if GL account 13309409 is locked/suspended,"1. GL 13309409 has been temporarily locked or suspended
+2. User has reversal permissions",3,Observe system error message,N/A,"Message displayed: 'Account is locked/suspended - reversal not permitted' or equivalent",,,,Medium,Major,,,,
+TC_013,Negative,System Maintenance Window,Verify system behaviour when reversal is attempted during system downtime/maintenance,1. System is in maintenance mode or batch processing window,1,Attempt to access the reversal function during scheduled maintenance,System access credentials,System displays maintenance/unavailable message,,,,Low,Minor,,,,
+TC_013,Negative,System Maintenance Window,Verify system behaviour when reversal is attempted during system downtime/maintenance,1. System is in maintenance mode or batch processing window,2,Attempt to process a reversal on GL 13309409,GL Number: 13309409,Function is unavailable; no partial transactions created,,,,Low,Minor,,,,
+TC_013,Negative,System Maintenance Window,Verify system behaviour when reversal is attempted during system downtime/maintenance,1. System is in maintenance mode or batch processing window,3,"After maintenance, verify GL 13309409 balance is unaffected",GL Number: 13309409,Balance remains unchanged; no orphan entries exist,,,,Low,Minor,,,,
+TC_014,Negative,Network Interruption Mid-Transaction,Verify reversal fails gracefully if network/connection drops mid-transaction,"1. GL 13309409 exists
+2. Reversal process can be initiated
+3. Network interruption can be simulated",1,Initiate a reversal on GL 13309409,"GL Number: 13309409, Transaction details",Reversal process begins,,,,Medium,Critical,,,,
+TC_014,Negative,Network Interruption Mid-Transaction,Verify reversal fails gracefully if network/connection drops mid-transaction,"1. GL 13309409 exists
+2. Reversal process can be initiated
+3. Network interruption can be simulated",2,Simulate network/connection interruption before confirmation,N/A,Connection is lost,,,,Medium,Critical,,,,
+TC_014,Negative,Network Interruption Mid-Transaction,Verify reversal fails gracefully if network/connection drops mid-transaction,"1. GL 13309409 exists
+2. Reversal process can be initiated
+3. Network interruption can be simulated",3,Reconnect to the system,System access credentials,Connection re-established,,,,Medium,Critical,,,,
+TC_014,Negative,Network Interruption Mid-Transaction,Verify reversal fails gracefully if network/connection drops mid-transaction,"1. GL 13309409 exists
+2. Reversal process can be initiated
+3. Network interruption can be simulated",4,Check GL 13309409 balance on option 779,GL Number: 13309409,"Incomplete reversal is rolled back; balance is not partially updated; data integrity maintained",,,,Medium,Critical,,,,
+TC_015,Negative,Excess Reversal Amount,"Verify reversal of an amount exceeding the original transaction amount is rejected","1. GL 13309409 has a specific transaction to reverse
+2. Original transaction amount is known (e.g., R500.00)",1,Identify a transaction on GL 13309409 with known amount,"Original transaction: R500.00",Transaction identified,,,,High,Major,,,,
+TC_015,Negative,Excess Reversal Amount,"Verify reversal of an amount exceeding the original transaction amount is rejected","1. GL 13309409 has a specific transaction to reverse
+2. Original transaction amount is known (e.g., R500.00)",2,Attempt to reverse an amount greater than the original,"Reversal amount: R600.00",System rejects the reversal,,,,High,Major,,,,
+TC_015,Negative,Excess Reversal Amount,"Verify reversal of an amount exceeding the original transaction amount is rejected","1. GL 13309409 has a specific transaction to reverse
+2. Original transaction amount is known (e.g., R500.00)",3,Observe system error message,N/A,"Error message: 'Reversal amount exceeds original transaction amount' or equivalent",,,,High,Major,,,,
+TC_015,Negative,Excess Reversal Amount,"Verify reversal of an amount exceeding the original transaction amount is rejected","1. GL 13309409 has a specific transaction to reverse
+2. Original transaction amount is known (e.g., R500.00)",4,Verify GL 13309409 balance is unchanged,GL Number: 13309409,Balance is unaffected by the rejected reversal,,,,High,Major,,,,
+TC_016,Negative,Non-Existent GL on Option 779,Verify option 779 returns appropriate message for non-existent GL number,"1. User has access to option 779
+2. GL number 99999999 does not exist in the system",1,Navigate to option 779,System access credentials,Option 779 screen is displayed,,,,Low,Minor,,,,
+TC_016,Negative,Non-Existent GL on Option 779,Verify option 779 returns appropriate message for non-existent GL number,"1. User has access to option 779
+2. GL number 99999999 does not exist in the system",2,Enter a non-existent GL number,GL Number: 99999999,"System displays 'Record not found' or equivalent message",,,,Low,Minor,,,,
+TC_016,Negative,Non-Existent GL on Option 779,Verify option 779 returns appropriate message for non-existent GL number,"1. User has access to option 779
+2. GL number 99999999 does not exist in the system",3,Verify no balance information is shown,N/A,No balance data is displayed for non-existent account,,,,Low,Minor,,,,
